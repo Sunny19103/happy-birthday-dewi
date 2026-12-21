@@ -1,0 +1,1494 @@
+/* =====================================
+   1. RESET & COLOR
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --paper: #f8f3e9;
+    --background: #e9dfd0;
+    --brown: #554536;
+    --muted: #6b5b4a;
+    --faint: #7d6a55;
+    --rose: #87645e;
+    --rose-dark: #6e4f4a;
+    --line: #c8b49c;
+    --tape: #e8d8c0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 35px 18px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--brown);
+}
+
+/* =====================================
+   2. BOOK & PAGE
+===================================== */
+
+.book {
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+}
+
+.page {
+    width: 100%;
+    min-height: 570px;
+    padding: 55px 60px 35px;
+    background: var(--paper);
+    border: 1px solid #ded2bf;
+    box-shadow: 0 15px 40px rgba(74, 57, 40, 0.10);
+    position: relative;
+}
+
+.page.hidden {
+    display: none !important;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1:focus,
+h2:focus {
+    outline: none;
+}
+
+/* =====================================
+   3. BUTTON
+===================================== */
+
+button {
+    min-height: 44px;
+    padding: 13px 25px;
+    background: var(--rose);
+    color: #fffaf2;
+    border: 1px solid var(--rose);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+button:hover:not(:disabled) {
+    background: var(--rose-dark);
+    border-color: var(--rose-dark);
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--brown);
+    outline-offset: 3px;
+}
+
+.secondary-button {
+    background: transparent;
+    color: var(--rose);
+}
+
+.secondary-button:hover:not(:disabled) {
+    background: #eee5d8;
+    color: var(--rose-dark);
+}
+
+/* =====================================
+   4. COVER
+===================================== */
+
+.cover-page {
+    min-height: 620px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 25px;
+}
+
+.cover-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cover-label {
+    color: var(--faint);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+.cover-content h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(38px, 7vw, 58px);
+    line-height: 1.3;
+    font-weight: 500;
+    color: var(--brown);
+}
+
+.cover-content h1 span {
+    display: block;
+    color: var(--rose);
+    font-style: italic;
+}
+
+.cover-description {
+    max-width: 340px;
+    margin-top: 25px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.cover-decoration {
+    width: 55px;
+    height: 1px;
+    background: var(--line);
+    margin: 30px 0;
+}
+
+.cover-date {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--faint);
+}
+
+.cover-content button {
+    margin-top: 35px;
+}
+
+/* =====================================
+   5. CHAPTER HEADING
+===================================== */
+
+.chapter-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.chapter-label {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--rose);
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.chapter-heading h2,
+.final-content h2 {
+    color: var(--brown);
+    font-family: 'Lora', serif;
+    font-size: clamp(25px, 5vw, 34px);
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.chapter-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   6. POLAROID / PHOTO
+===================================== */
+
+.polaroid {
+    position: relative;
+    padding: 12px 12px 17px;
+    background: #fffdf8;
+    box-shadow: 0 7px 18px rgba(74, 57, 40, .12);
+    transition: transform .3s ease;
+    cursor: zoom-in;
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) translateY(-5px);
+}
+
+.photo-area {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    overflow: hidden;
+    background: #eee6d9;
+}
+
+.photo-area img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s ease;
+}
+
+.polaroid:hover .photo-area img {
+    transform: scale(1.04);
+}
+
+.photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #eee6d9;
+    color: var(--faint);
+}
+
+.photo-placeholder span {
+    font-family: 'Lora', serif;
+    font-size: 30px;
+}
+
+.photo-placeholder p {
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 8px;
+}
+
+.photo-caption {
+    text-align: center;
+    padding-top: 15px;
+}
+
+.photo-caption p {
+    font-family: 'Lora', serif;
+    font-size: 12px;
+    font-style: italic;
+    color: #756453;
+}
+
+.tape {
+    position: absolute;
+    width: 65px;
+    height: 19px;
+    background: var(--tape);
+    opacity: .8;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-4deg);
+    z-index: 2;
+}
+
+/* =====================================
+   7. CHAPTER ONE
+===================================== */
+
+.memories-page {
+    padding: 60px 45px 35px;
+}
+
+.memory-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin: 55px auto 45px;
+}
+
+.photo-one {
+    width: 190px;
+    transform: rotate(-5deg);
+}
+
+.photo-two {
+    width: 190px;
+    transform: rotate(3deg);
+    margin-top: -18px;
+}
+
+.photo-three {
+    width: 190px;
+    transform: rotate(-3deg);
+}
+
+.memories-ending {
+    text-align: center;
+    color: var(--rose);
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    font-style: italic;
+    margin: 25px auto;
+}
+
+/* =====================================
+   8. PAGE FOOTER
+===================================== */
+
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+.page-footer button {
+    padding: 11px 16px;
+}
+
+.page-number {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--faint);
+}
+
+/* =====================================
+   9. CHAPTER TWO
+===================================== */
+
+.timeline-page {
+    padding: 55px 65px 35px;
+}
+
+.timeline-stories {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+}
+
+.timeline-story {
+    display: grid;
+    grid-template-columns: 1fr 190px;
+    align-items: center;
+    gap: 45px;
+    padding-bottom: 35px;
+    border-bottom: 1px solid var(--line);
+}
+
+.timeline-story.reverse {
+    grid-template-columns: 190px 1fr;
+}
+
+.timeline-story.reverse .story-text {
+    order: 2;
+}
+
+.timeline-story.reverse .timeline-polaroid {
+    order: 1;
+}
+
+.story-number {
+    display: block;
+    color: var(--rose);
+    font-family: 'Lora', serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.story-date {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.story-text h3 {
+    color: var(--brown);
+    font-family: 'Lora', serif;
+    font-size: 21px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.story-text p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.timeline-polaroid {
+    width: 180px;
+    padding: 10px 10px 13px;
+    transform: rotate(2deg);
+}
+
+.timeline-story.reverse .timeline-polaroid {
+    transform: rotate(-2deg);
+}
+
+.timeline-polaroid .photo-area {
+    aspect-ratio: 1 / 1;
+}
+
+.timeline-polaroid .photo-caption {
+    padding-top: 12px;
+}
+
+.timeline-polaroid .photo-caption p {
+    font-size: 11px;
+}
+
+.timeline-closing {
+    margin: 45px auto 35px;
+    max-width: 420px;
+    text-align: center;
+    color: var(--rose);
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+/* =====================================
+   10. CHAPTER THREE
+===================================== */
+
+.little-things-page {
+    padding: 55px 60px 35px;
+}
+
+.little-things-page .chapter-heading {
+    margin-bottom: 45px;
+}
+
+.little-things-layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    align-items: center;
+    gap: 45px;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.dewi-photo-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dewi-polaroid {
+    width: 210px;
+    transform: rotate(-3deg);
+}
+
+.dewi-polaroid .photo-area {
+    aspect-ratio: 4 / 5;
+}
+
+.dewi-polaroid .photo-area img {
+    object-position: 65% center;
+}
+
+.dewi-polaroid .photo-caption p {
+    font-size: 13px;
+}
+
+.photo-side-note {
+    max-width: 200px;
+    margin-top: 25px;
+    text-align: center;
+    font-family: 'Lora', serif;
+    font-size: 11px;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.little-notes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.little-note {
+    min-height: 145px;
+    padding: 20px 17px;
+    background: #f3ecdf;
+    border: 1px solid var(--line);
+    box-shadow: 0 3px 8px rgba(65, 48, 32, .05);
+}
+
+.note-one {
+    transform: rotate(-1deg);
+}
+
+.note-two {
+    transform: rotate(1deg);
+}
+
+.note-three {
+    transform: rotate(1deg);
+}
+
+.note-four {
+    transform: rotate(-1deg);
+}
+
+.note-number {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--rose);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.little-note h3 {
+    margin-bottom: 9px;
+    color: var(--brown);
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.little-note p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.little-things-ending {
+    max-width: 450px;
+    margin: 45px auto 35px;
+    text-align: center;
+    color: var(--rose);
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+/* =====================================
+   11. CHAPTER FOUR INTRO
+===================================== */
+
+.birthday-letter-page {
+    padding: 55px 60px 35px;
+}
+
+.birthday-letter-page .chapter-heading {
+    margin-bottom: 55px;
+}
+
+.letter-section {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.letter-envelope {
+    position: relative;
+    width: 110px;
+    height: 75px;
+    margin: 0 auto 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e5d3bc;
+    border: 1px solid var(--line);
+    color: var(--brown);
+    font-family: 'Lora', serif;
+    font-size: 13px;
+}
+
+.envelope-line {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+            transparent 49%,
+            var(--line) 50%,
+            transparent 51%);
+    pointer-events: none;
+}
+
+.letter-section>h3 {
+    color: var(--brown);
+    font-family: 'Lora', serif;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.letter-intro {
+    margin-top: 12px;
+    color: var(--muted);
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.letter-open-button {
+    margin-top: 28px;
+    padding: 13px 28px;
+    background: transparent;
+    color: var(--brown);
+    border: 1px solid var(--brown);
+}
+
+.letter-open-button:hover {
+    background: var(--brown);
+    color: white;
+}
+
+/* =====================================
+   12. SEPARATE LETTER PAGE
+===================================== */
+
+#openLetterPage {
+    padding: 55px 60px 35px;
+}
+
+#openLetterPage .chapter-heading {
+    margin-bottom: 35px;
+}
+
+#openLetterPage .letter-content {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+#openLetterPage .letter-paper {
+    width: 100%;
+    min-height: 520px;
+    padding: 55px 65px;
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    box-shadow:
+        0 15px 35px rgba(65, 48, 32, .12),
+        0 3px 8px rgba(65, 48, 32, .05);
+}
+
+.letter-date {
+    display: block;
+    margin-bottom: 45px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-align: right;
+}
+
+.letter-paper h3 {
+    margin-bottom: 30px;
+    color: var(--brown);
+    font-family: 'Lora', serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.letter-paper p {
+    margin-bottom: 23px;
+    color: var(--muted);
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.letter-paper .letter-signature {
+    margin-top: 45px;
+    color: var(--brown);
+    font-size: 15px;
+    font-style: italic;
+    line-height: 2;
+}
+
+/* =====================================
+   13. MUSIC BELOW LETTER
+===================================== */
+
+.song-section {
+    max-width: 390px;
+    margin: 45px auto 40px;
+    padding: 22px 25px;
+    background: transparent;
+    border: 1px solid var(--line);
+    text-align: center;
+}
+
+.song-label {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--rose);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+}
+
+.song-cover {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 13px;
+    background: #e9dfd0;
+    text-align: left;
+}
+
+.song-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #d8c7b1;
+    color: var(--brown);
+    font-family: 'Lora', serif;
+    font-size: 26px;
+}
+
+.song-information h3 {
+    color: var(--brown);
+    font-family: 'Lora', serif;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.song-information p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.song-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.song-button,
+.song-pause-button {
+    padding: 11px 18px;
+    border: 1px solid var(--brown);
+    background: var(--brown);
+    color: #fffdf8;
+    font-size: 11px;
+}
+
+.song-pause-button {
+    background: transparent;
+    color: var(--brown);
+}
+
+.song-pause-button:hover:not(:disabled) {
+    background: var(--brown);
+    color: white;
+}
+
+.volume-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.volume-control input {
+    width: 110px;
+    accent-color: var(--rose);
+    cursor: pointer;
+}
+
+.song-note {
+    margin-top: 18px;
+    color: var(--muted);
+    font-family: 'Lora', serif;
+    font-size: 11px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+/* =====================================
+   14. FINAL PAGE
+===================================== */
+
+.final-page {
+    min-height: 620px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 75px 30px;
+    text-align: center;
+}
+
+.final-content {
+    max-width: 520px;
+}
+
+.final-content h2 {
+    margin: 20px 0;
+    font-size: clamp(30px, 5vw, 40px);
+}
+
+.final-message {
+    margin: 18px auto;
+    color: var(--muted);
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.final-decoration {
+    width: 50px;
+    height: 1px;
+    background: var(--line);
+    margin: 35px auto;
+}
+
+.final-content h3 {
+    color: var(--rose);
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 500;
+}
+
+.final-signature {
+    margin-top: 25px;
+    color: var(--muted);
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.final-content button {
+    margin-top: 35px;
+}
+
+/* =====================================
+   15. PHOTO LIGHTBOX
+===================================== */
+
+.photo-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background: rgba(28, 23, 19, .88);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .35s ease, visibility .35s ease;
+}
+
+.photo-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.lightbox-content {
+    width: 100%;
+    max-width: 750px;
+    text-align: center;
+    transform: scale(.82) translateY(15px);
+    transition: transform .4s ease;
+}
+
+.photo-lightbox.active .lightbox-content {
+    transform: scale(1) translateY(0);
+}
+
+.lightbox-content img {
+    display: block;
+    max-width: 100%;
+    max-height: 75vh;
+    width: auto;
+    height: auto;
+    margin: auto;
+    object-fit: contain;
+    border: 10px solid #fffdf8;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .3);
+}
+
+.lightbox-content p {
+    margin-top: 20px;
+    color: #f8f3e9;
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    font-style: italic;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, .15);
+    border-color: white;
+    transform: rotate(90deg);
+}
+
+body.lightbox-open {
+    overflow: hidden;
+}
+
+/* =====================================
+   16. MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .page {
+        min-height: 540px;
+    }
+
+    .cover-page {
+        min-height: 570px;
+    }
+
+    .memories-page,
+    .timeline-page,
+    .little-things-page,
+    .birthday-letter-page,
+    #openLetterPage {
+        padding: 40px 22px 25px;
+    }
+
+    .chapter-heading h2 {
+        font-size: 25px;
+    }
+
+    .memory-gallery {
+        gap: 10px;
+        margin: 40px auto 30px;
+    }
+
+    .photo-one,
+    .photo-two,
+    .photo-three {
+        width: 31%;
+        padding: 7px 7px 12px;
+    }
+
+    .photo-caption p {
+        font-size: 10px;
+    }
+
+    .photo-placeholder span {
+        font-size: 23px;
+    }
+
+    .photo-placeholder p {
+        font-size: 8px;
+        text-align: center;
+    }
+
+    .page-footer {
+        margin-top: 30px;
+    }
+
+    .page-footer button {
+        padding: 10px 11px;
+        font-size: 10px;
+    }
+
+    .page-number {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    /* TIMELINE */
+
+    .timeline-stories {
+        gap: 30px;
+    }
+
+    .timeline-story,
+    .timeline-story.reverse {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .timeline-story.reverse .story-text,
+    .timeline-story.reverse .timeline-polaroid {
+        order: initial;
+    }
+
+    .timeline-polaroid {
+        width: 165px;
+        justify-self: center;
+    }
+
+    .timeline-story.reverse .timeline-polaroid {
+        transform: rotate(2deg);
+    }
+
+    .story-text h3 {
+        font-size: 19px;
+    }
+
+    .story-text p {
+        font-size: 12px;
+    }
+
+    /* LITTLE THINGS */
+
+    .little-things-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .dewi-polaroid {
+        width: 190px;
+    }
+
+    .little-notes {
+        gap: 12px;
+    }
+
+    .little-note {
+        min-height: 135px;
+        padding: 16px 13px;
+    }
+
+    .little-note h3 {
+        font-size: 13px;
+    }
+
+    .little-note p {
+        font-size: 10px;
+    }
+
+    /* LETTER */
+
+    #openLetterPage .letter-paper {
+        min-height: auto;
+        padding: 35px 24px;
+    }
+
+    .letter-date {
+        margin-bottom: 30px;
+    }
+
+    .letter-paper h3 {
+        font-size: 21px;
+    }
+
+    .letter-paper p {
+        font-size: 12px;
+        line-height: 2;
+    }
+
+    .letter-paper .letter-signature {
+        margin-top: 30px;
+        font-size: 13px;
+    }
+
+    /* MUSIC */
+
+    .song-section {
+        margin-top: 35px;
+        padding: 18px;
+    }
+
+    .song-cover {
+        gap: 12px;
+    }
+
+    .song-controls {
+        gap: 7px;
+    }
+
+    .song-button,
+    .song-pause-button {
+        padding: 10px 13px;
+        font-size: 10px;
+    }
+
+    /* LIGHTBOX */
+
+    .photo-lightbox {
+        padding: 18px;
+    }
+
+    .lightbox-content img {
+        max-height: 65vh;
+        border-width: 7px;
+    }
+
+    .lightbox-close {
+        top: 15px;
+        right: 15px;
+    }
+}
+
+/* =====================================
+   17. REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =====================================
+   UI/UX UPGRADE
+===================================== */
+
+:root {
+    --faint: #6f5d49;
+    --muted: #5f4f40;
+    --rose: #7d5750;
+    --rose-dark: #63403b;
+}
+
+/* Halaman pendek ikut di tengah layar */
+body {
+    align-items: center;
+    padding: 32px 18px 48px;
+}
+
+/* Efek tumpukan kertas + punggung buku */
+.page {
+    border-radius: 3px;
+    background-image: linear-gradient(90deg, rgba(85, 69, 54, .07), transparent 30px);
+    box-shadow:
+        3px 3px 0 #efe6d6,
+        6px 6px 0 #e6dac7,
+        0 20px 40px rgba(74, 57, 40, .14);
+}
+
+/* Bingkai tipis di cover & halaman akhir */
+.cover-page::before,
+.final-page::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+}
+
+/* Tombol */
+button {
+    font-size: 13px;
+    transition: background .25s ease, border-color .25s ease, transform .25s ease;
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+/* Ukuran teks lebih nyaman dibaca */
+.cover-label,
+.chapter-label,
+.song-label {
+    font-size: 11px;
+}
+
+.cover-date,
+.page-number,
+.letter-date {
+    font-size: 12px;
+}
+
+.cover-description {
+    font-size: 16px;
+}
+
+.chapter-subtitle {
+    font-size: 15px;
+}
+
+.story-date,
+.note-number {
+    font-size: 11px;
+}
+
+.story-text p {
+    font-size: 14.5px;
+    line-height: 1.85;
+}
+
+.photo-caption p {
+    font-size: 13px;
+}
+
+.timeline-polaroid .photo-caption p {
+    font-size: 12.5px;
+}
+
+.little-note {
+    min-height: 165px;
+}
+
+.little-note h3 {
+    font-size: 17px;
+}
+
+.little-note p {
+    font-size: 13px;
+}
+
+.photo-side-note {
+    font-size: 13px;
+}
+
+.memories-ending,
+.little-things-ending {
+    font-size: 16px;
+}
+
+.timeline-closing {
+    font-size: 17px;
+}
+
+.letter-intro {
+    font-size: 15px;
+}
+
+.letter-paper p {
+    font-size: 16px;
+    line-height: 2;
+}
+
+.song-information p,
+.song-note {
+    font-size: 13px;
+}
+
+.volume-control {
+    font-size: 12px;
+}
+
+.volume-control input {
+    height: 24px;
+}
+
+.song-button,
+.song-pause-button {
+    font-size: 12px;
+}
+
+/* Polaroid: hover tidak lagi menghilangkan kemiringan secara kasar */
+.photo-one {
+    --rot: -5deg;
+}
+
+.photo-two {
+    --rot: 3deg;
+}
+
+.photo-three {
+    --rot: -3deg;
+}
+
+.timeline-polaroid {
+    --rot: 2deg;
+}
+
+.timeline-story.reverse .timeline-polaroid {
+    --rot: -2deg;
+}
+
+.dewi-polaroid {
+    --rot: -3deg;
+}
+
+.polaroid,
+.timeline-story.reverse .timeline-polaroid {
+    transform: rotate(var(--rot, 0deg));
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.polaroid:hover,
+.timeline-story.reverse .timeline-polaroid:hover {
+    transform: rotate(0deg) translateY(-6px);
+    box-shadow: 0 14px 26px rgba(74, 57, 40, .18);
+}
+
+/* Amplop: tulisan tidak lagi tercoret */
+.envelope-line {
+    display: none;
+}
+
+.letter-envelope {
+    width: 150px;
+    height: 102px;
+    align-items: flex-end;
+    padding-bottom: 16px;
+    border-radius: 3px;
+    font-size: 14px;
+    box-shadow: 0 6px 14px rgba(74, 57, 40, .15);
+    transition: transform .4s ease;
+}
+
+.letter-envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 62%;
+    background: #d9c4a6;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.letter-envelope span {
+    position: relative;
+    z-index: 1;
+}
+
+.letter-section:hover .letter-envelope {
+    transform: translateY(-4px) rotate(-2deg);
+}
+
+/* Surat muncul baris demi baris */
+@keyframes lineIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+.letter-paper>* {
+    animation: lineIn .8s ease both;
+}
+
+.letter-paper> :nth-child(1) {
+    animation-delay: .1s;
+}
+
+.letter-paper> :nth-child(2) {
+    animation-delay: .3s;
+}
+
+.letter-paper> :nth-child(3) {
+    animation-delay: .6s;
+}
+
+.letter-paper> :nth-child(4) {
+    animation-delay: .9s;
+}
+
+.letter-paper> :nth-child(5) {
+    animation-delay: 1.2s;
+}
+
+.letter-paper> :nth-child(6) {
+    animation-delay: 1.5s;
+}
+
+.letter-paper> :nth-child(7) {
+    animation-delay: 1.8s;
+}
+
+.letter-paper> :nth-child(8) {
+    animation-delay: 2.2s;
+}
+
+/* Indikator halaman */
+.progress {
+    display: none;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.progress.visible {
+    display: flex;
+}
+
+.progress span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line);
+    transition: background .3s ease, width .3s ease;
+}
+
+.progress span.done {
+    background: var(--rose);
+    opacity: .55;
+}
+
+.progress span.active {
+    width: 24px;
+    border-radius: 4px;
+    background: var(--rose);
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .story-text p {
+        font-size: 14px;
+    }
+
+    .little-note h3 {
+        font-size: 15px;
+    }
+
+    .little-note p {
+        font-size: 12.5px;
+    }
+
+    .photo-caption p {
+        font-size: 11px;
+    }
+
+    .photo-placeholder p {
+        font-size: 9px;
+    }
+
+    .letter-paper p {
+        font-size: 15px;
+        line-height: 1.95;
+    }
+
+    .page-footer button {
+        font-size: 12px;
+    }
+
+    .page-number {
+        font-size: 11px;
+    }
+
+    .song-button,
+    .song-pause-button {
+        font-size: 12px;
+    }
+
+    .progress {
+        margin-bottom: 12px;
+    }
+}
