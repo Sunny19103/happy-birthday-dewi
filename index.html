@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Book About Dewi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="book">
+        <div class="progress" id="progress" aria-hidden="true"></div>
+        <!-- =========================
+         COVER
+    ========================== -->
+        <section class="page cover-page" id="cover">
+
+            <div class="cover-content">
+                <span class="cover-label">A BOOK MADE WITH LOVE</span>
+
+                <h1>
+                    A Little Book
+                    <span>About Dewi</span>
+                </h1>
+
+                <p class="cover-description">
+                    A collection of little memories,
+                    stories, and words just for you.
+                </p>
+
+                <div class="cover-decoration"></div>
+
+                <p class="cover-date">22 DECEMBER 2026</p>
+
+                <button id="openBook">
+                    Open This Book
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         CHAPTER ONE
+    ========================== -->
+        <section class="page memories-page hidden" id="memories">
+
+            <div class="chapter-heading">
+                <span class="chapter-label">CHAPTER ONE</span>
+                <h2>Our Little Memories</h2>
+                <p class="chapter-subtitle">
+                    Little moments that became beautiful memories.
+                </p>
+            </div>
+
+            <div class="memory-gallery">
+
+                <article class="polaroid photo-one">
+                    <div class="tape"></div>
+
+                    <div class="photo-area">
+                        <div class="photo-placeholder">
+                            <span>01</span>
+                            <p>A little memory</p>
+                        </div>
+
+                        <img src="images/memory1.png" alt="Kenangan pertama kita" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="photo-caption">
+                        <p>Our first memory</p>
+                    </div>
+                </article>
+
+
+                <article class="polaroid photo-two">
+                    <div class="tape"></div>
+
+                    <div class="photo-area">
+                        <div class="photo-placeholder">
+                            <span>02</span>
+                            <p>A happy moment</p>
+                        </div>
+
+                        <img src="images/memory2.png" alt="Kenangan bersama" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="photo-caption">
+                        <p>Moments together</p>
+                    </div>
+                </article>
+
+
+                <article class="polaroid photo-three">
+                    <div class="tape"></div>
+
+                    <div class="photo-area">
+                        <div class="photo-placeholder">
+                            <span>03</span>
+                            <p>Memories to keep</p>
+                        </div>
+
+                        <img src="images/memory3.png" alt="Kenangan yang disimpan" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="photo-caption">
+                        <p>Memories to keep</p>
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="memories-ending">
+                Some moments are too precious to forget.
+            </p>
+
+            <div class="page-footer">
+                <button class="secondary-button" id="backButton">
+                    Previous Page
+                </button>
+
+                <span class="page-number">— 01 —</span>
+
+                <button id="nextButton">
+                    Turn the Page
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         CHAPTER TWO
+    ========================== -->
+        <section class="page timeline-page hidden" id="timeline">
+
+            <div class="chapter-heading">
+                <span class="chapter-label">CHAPTER TWO</span>
+
+                <h2>From Strangers to Best Friends</h2>
+
+                <p class="chapter-subtitle">
+                    Every friendship has a beginning.
+                    Here's a little part of ours.
+                </p>
+            </div>
+
+            <div class="timeline-stories">
+
+                <!-- STORY 1 -->
+                <article class="timeline-story">
+
+                    <div class="story-text">
+                        <span class="story-number">01</span>
+                        <span class="story-date">SOMEWHERE IN 2025</span>
+
+                        <h3>The Unexpected Meeting</h3>
+
+                        <p>
+                        <p>
+                            Semuanya berawal ketika seorang teman mengajakku
+                            main Roblox. Aku nggak tahu kalau kamu juga ada
+                            di sana. Awalnya kita nggak benar-benar kenalan,
+                            tapi entah kenapa, di situlah cerita kita dimulai.
+                        </p>
+                        </p>
+                    </div>
+
+                    <article class="polaroid timeline-polaroid">
+                        <div class="tape"></div>
+
+                        <div class="photo-area">
+                            <div class="photo-placeholder">
+                                <span>01</span>
+                                <p>A little beginning</p>
+                            </div>
+
+                            <img src="images/timeline1.png" alt="A memory from when we first met"
+                                onerror="this.style.display='none'">
+                        </div>
+
+                        <div class="photo-caption">
+                            <p>Where it all began</p>
+                        </div>
+                    </article>
+
+                </article>
+
+
+                <!-- STORY 2 -->
+                <article class="timeline-story reverse">
+
+                    <div class="story-text">
+                        <span class="story-number">02</span>
+                        <span class="story-date">LITTLE BY LITTLE</span>
+
+                        <h3>Getting Closer</h3>
+
+                        <p>
+                        <p>
+                            Seiring waktu, kita pelan-pelan saling mengenal.
+                            Pertemuan yang nggak disengaja itu berubah jadi
+                            pertemanan yang nggak pernah kukira akan kumiliki.
+                        </p>
+                        </p>
+                    </div>
+
+                    <article class="polaroid timeline-polaroid">
+                        <div class="tape"></div>
+
+                        <div class="photo-area">
+                            <div class="photo-placeholder">
+                                <span>02</span>
+                                <p>Growing closer</p>
+                            </div>
+
+                            <img src="images/timeline2.png" alt="A memory of us getting closer"
+                                onerror="this.style.display='none'">
+                        </div>
+
+                        <div class="photo-caption">
+                            <p>Little by little</p>
+                        </div>
+                    </article>
+
+                </article>
+
+
+                <!-- STORY 3 -->
+                <article class="timeline-story">
+
+                    <div class="story-text">
+                        <span class="story-number">03</span>
+                        <span class="story-date">OUR LITTLE WORLD</span>
+
+                        <h3>Memories Together</h3>
+
+                        <p>
+                        <p>
+                            Dari main game sampai mengabadikan momen-momen
+                            kecil bersama, setiap kenangan jadi sesuatu yang
+                            layak disimpan. Momen sederhana pun bisa berarti
+                            banyak.
+                        </p>
+                        </p>
+                    </div>
+
+                    <article class="polaroid timeline-polaroid">
+                        <div class="tape"></div>
+
+                        <div class="photo-area">
+                            <div class="photo-placeholder">
+                                <span>03</span>
+                                <p>Our little memories</p>
+                            </div>
+
+                            <img src="images/timeline3.png" alt="A memory of us playing together"
+                                onerror="this.style.display='none'">
+                        </div>
+
+                        <div class="photo-caption">
+                            <p>Memories to keep</p>
+                        </div>
+                    </article>
+
+                </article>
+
+
+                <!-- STORY 4 -->
+                <article class="timeline-story reverse">
+
+                    <div class="story-text">
+                        <span class="story-number">04</span>
+                        <span class="story-date">UNTIL TODAY</span>
+
+                        <h3>Still My Best Friend</h3>
+
+                        <p>
+                        <p>
+                            Aku bersyukur jalan kita bisa bertemu. Meskipun
+                            kita berjauhan, aku senang punya teman sepertimu.
+                            Semoga kita bisa membuat lebih banyak kenangan
+                            bersama.
+                        </p>
+                        </p>
+                    </div>
+
+                    <article class="polaroid timeline-polaroid">
+                        <div class="tape"></div>
+
+                        <div class="photo-area">
+                            <div class="photo-placeholder">
+                                <span>04</span>
+                                <p>Until today</p>
+                            </div>
+
+                            <img src="images/timeline4.png" alt="A favorite memory of our friendship"
+                                onerror="this.style.display='none'">
+                        </div>
+
+                        <div class="photo-caption">
+                            <p>Still my favorite person</p>
+                        </div>
+                    </article>
+
+                </article>
+
+            </div>
+
+            <p class="timeline-closing">
+                "Sometimes, the best friendships begin
+                in the most unexpected ways."
+            </p>
+
+            <div class="page-footer">
+                <button class="secondary-button" id="previousTimeline">
+                    Previous Page
+                </button>
+
+                <span class="page-number">— 02 —</span>
+
+                <button id="nextTimeline">
+                    Turn the Page
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         CHAPTER THREE
+    ========================== -->
+        <section class="page little-things-page hidden" id="littleThings">
+
+            <div class="chapter-heading">
+                <span class="chapter-label">CHAPTER THREE</span>
+
+                <h2>Little Things About You</h2>
+
+                <p class="chapter-subtitle">
+                    A few little things that make you, you.
+                </p>
+            </div>
+
+            <div class="little-things-layout">
+
+                <div class="dewi-photo-wrapper">
+
+                    <article class="polaroid dewi-polaroid">
+                        <div class="tape"></div>
+
+                        <div class="photo-area">
+                            <div class="photo-placeholder">
+                                <span>♡</span>
+                                <p>A picture of you</p>
+                            </div>
+
+                            <img src="images/dewi.png" alt="A picture of Dewi" onerror="this.style.display='none'">
+                        </div>
+
+                        <div class="photo-caption">
+                            <p>Someone special</p>
+                        </div>
+                    </article>
+
+                    <p class="photo-side-note">
+                        A little reminder of someone
+                        I'm grateful to know.
+                    </p>
+
+                </div>
+
+
+                <div class="little-notes">
+
+                    <article class="little-note note-one">
+                        <span class="note-number">01</span>
+                        <h3>Shy, Yet Brave</h3>
+                        <p>
+                            Kamu memang pemalu, tapi
+                            kamu juga berani. Itu salah
+                            satu hal yang aku kagumi.
+                        </p>
+                    </article>
+
+                    <article class="little-note note-two">
+                        <span class="note-number">02</span>
+                        <h3>Your Kind Heart</h3>
+                        <p>
+                            Yang paling aku hargai dari
+                            kamu adalah pribadimu sendiri.
+                        </p>
+                    </article>
+
+                    <article class="little-note note-three">
+                        <span class="note-number">03</span>
+                        <h3>Your Presence</h3>
+                        <p>
+                            Walau jauh, aku senang kamu
+                            ada di dunia kecilku.
+                        </p>
+                    </article>
+
+                    <article class="little-note note-four">
+                        <span class="note-number">04</span>
+                        <h3>Simply You</h3>
+                        <p>
+                            Kamu nggak perlu jadi orang
+                            lain. Jadi dirimu sendiri
+                            sudah istimewa.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+            <p class="little-things-ending">
+                "It's the little things that make
+                a person unforgettable."
+            </p>
+
+            <div class="page-footer">
+                <button class="secondary-button" id="previousMemory">
+                    Previous Page
+                </button>
+
+                <span class="page-number">— 03 —</span>
+
+                <button id="openLetterPageButton">
+                    Turn the Page
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         CHAPTER FOUR
+         MUSIC INTRODUCTION
+    ========================== -->
+        <section class="page birthday-letter-page hidden" id="birthdayLetter">
+
+            <div class="chapter-heading">
+                <span class="chapter-label">CHAPTER FOUR</span>
+
+                <h2>A Letter for You</h2>
+
+                <p class="chapter-subtitle">
+                    Some words are written straight from the heart.
+                </p>
+            </div>
+
+            <div class="letter-section">
+
+                <div class="letter-envelope">
+                    <div class="envelope-line"></div>
+                    <span>For Dewi</span>
+                </div>
+
+                <h3>A Letter From Me to You</h3>
+
+                <p class="letter-intro">
+                    Some words are better written than spoken.
+                </p>
+
+                <button id="revealLetter" class="letter-open-button">
+                    Open Your Letter
+                </button>
+
+            </div>
+
+            <div class="page-footer">
+                <button class="secondary-button" id="previousChapter">
+                    Previous Page
+                </button>
+
+                <span class="page-number">— 04 —</span>
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         SEPARATE LETTER PAGE
+    ========================== -->
+        <section class="page hidden" id="openLetterPage">
+
+            <div class="chapter-heading">
+                <span class="chapter-label">A PERSONAL LETTER</span>
+
+                <h2>For You, Dewi</h2>
+
+                <p class="chapter-subtitle">
+                    A few words from my heart.
+                </p>
+            </div>
+
+            <div class="letter-content">
+
+                <div class="letter-paper">
+
+                    <span class="letter-date">22 December 2026</span>
+
+                    <h3>Dear Dewi,</h3>
+
+                    <p>
+                        HAPPY BIRTHDAYY MBAKK DEWIII!
+                    </p>
+
+                    <p>
+                        Aku senang banget kita bisa bertemu.
+                        Siapa sangka, cuman main game
+                        bisa ketemu dengan seseorang
+                        yang seistimewa kamu?
+                    </p>
+
+                    <p>
+                        Yaa walaupun kita berjauhan sihh, tapi semoga kamu tahu yaa
+                        kalau pertemanan kita sangat berarti
+                        buatku.
+                    </p>
+
+                    <p>
+                        Semoga babak baru hidupmu ini membawa
+                        kebahagiaan, kesehatan, dan banyak momen
+                        indah. Tetaplah jadi dirimu sendiri, dan
+                        jangan pernah lupa betapa istimewanya kamu.
+
+                    </p>
+
+                    <p>
+                        Makasih yaa sudah menjadi bagian dari
+                        ceritaku. nggak sabar aku buat lebih
+                        banyak kenangan denganmu.
+                    </p>
+                    <p>
+                        ehemm 21 yaa, TUAAAAA MWAHAHAHAHA
+                    </p>
+
+                    <p class="letter-signature">
+                        With love,<br>
+                        Arul Ganteng anjayy
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MUSIC BELOW LETTER -->
+            <div class="song-section">
+
+                <span class="song-label">A LITTLE SONG FOR YOU</span>
+
+                <div class="song-cover">
+
+                    <div class="song-icon">♪</div>
+
+                    <div class="song-information">
+                        <h3>Life Goes On</h3>
+                        <p>BTS</p>
+                    </div>
+
+                </div>
+
+                <audio id="birthdaySong" preload="metadata">
+                    <source src="music/life-goes-on.mp3" type="audio/mpeg">
+                </audio>
+
+                <div class="song-controls">
+
+                    <button id="playSong" class="song-button">
+                        Play Our Song
+                    </button>
+
+                    <button id="pauseSong" class="song-pause-button" disabled>
+                        Pause
+                    </button>
+
+                </div>
+
+                <div class="volume-control">
+                    <span>Volume</span>
+
+                    <input type="range" id="songVolume" min="0" max="1" step="0.01" value="0.5">
+                </div>
+
+                <p class="song-note" id="songNote">
+                    A little song to accompany your reading.
+                </p>
+
+            </div>
+
+            <div class="page-footer">
+
+                <button class="secondary-button" id="backToChapterFour">
+                    Previous Page
+                </button>
+
+                <span class="page-number">— 05 —</span>
+
+                <button id="finalButton">
+                    Turn the Page
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         FINAL PAGE
+    ========================== -->
+        <section class="page final-page hidden" id="finalPage">
+
+            <div class="final-content">
+
+                <span class="chapter-label">THE LAST PAGE</span>
+
+                <h2>Happy Birthday, Dewi</h2>
+
+                <p class="final-message">
+                    I hope this little book reminds you
+                    how much you mean to me.
+                </p>
+
+                <p class="final-message">
+                    No matter how far apart we are,
+                    I'm always grateful that I got to know you.
+                </p>
+
+                <div class="final-decoration"></div>
+
+                <h3>Here's to more memories together.</h3>
+
+                <p class="final-signature">
+                    With love, always.
+                </p>
+
+                <button id="restartBook">
+                    Read Again
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         PHOTO LIGHTBOX
+    ========================== -->
+        <div class="photo-lightbox" id="photoLightbox" aria-hidden="true">
+
+            <button class="lightbox-close" id="closeLightbox" aria-label="Close photo">
+                &times;
+            </button>
+
+            <div class="lightbox-content">
+                <img id="lightboxImage" src="" alt="Enlarged memory">
+                <p id="lightboxCaption"></p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
